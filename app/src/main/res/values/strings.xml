@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ArusKas</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_transactions">Transaksi</string>
+    <string name="nav_analytics">Analitik</string>
+    <string name="nav_bills">Tagihan</string>
+
+    <string name="auth_tagline">Kelola uang lebih tenang, terukur, dan otomatis.</string>
+    <string name="auth_subtitle">Pantau pemasukan harian &amp; bulanan, atur pengeluaran makan hingga paylater, dan terima pengingat tagihan tepat waktu.</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_privacy_note">Data keuangan tersinkronisasi aman khusus di akun Google Anda.</string>
+
+    <string name="notification_channel_name">Pengingat Tagihan</string>
+    <string name="notification_channel_desc">Notifikasi otomatis menjelang jatuh tempo pinjol, paylater, dan tagihan bulanan.</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_share_report">Bagikan Laporan</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+</resources>

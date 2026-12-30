@@ -1,0 +1,8 @@
+{
+  "name": "Remix ArusKas",
+  "description": "Aplikasi pelacakan pemasukan, pengeluaran harian dan bulanan, kategori kustom, grafik analitik interaktif, laporan keuangan otomatis, mode gelap/terang, serta notifikasi pengingat tagihan pinjol dan paylater.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

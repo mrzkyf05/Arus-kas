@@ -1,0 +1,214 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A user-authored daily or monthly income or expense record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short transaction title."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Amount in Rupiah (positive integer)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Transaction direction."
+        },
+        "frequency": {
+          "type": "string",
+          "enum": ["DAILY", "MONTHLY"],
+          "description": "Whether transaction is daily or monthly."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Category identifier (default or custom)."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Display label of the category."
+        },
+        "categoryColorHex": {
+          "type": "string",
+          "description": "Hex color for category icon badge."
+        },
+        "categoryIconKey": {
+          "type": "string",
+          "description": "Icon key identifier for category."
+        },
+        "occurredAtMillis": {
+          "type": "integer",
+          "description": "Client date timestamp in epoch millis when transaction occurred."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note (omitted if empty)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "type",
+        "frequency",
+        "categoryId",
+        "categoryName",
+        "categoryColorHex",
+        "categoryIconKey",
+        "occurredAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomCategory": {
+      "title": "CustomCategory",
+      "description": "A user-created custom category for income or expenses.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Category display name."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Category direction."
+        },
+        "defaultFrequency": {
+          "type": "string",
+          "enum": ["DAILY", "MONTHLY"],
+          "description": "Default transaction frequency for this category."
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex color string for category visual."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Icon key mapped to Material icon."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "type",
+        "defaultFrequency",
+        "colorHex",
+        "iconKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BillReminder": {
+      "title": "BillReminder",
+      "description": "Recurring monthly bill or debt reminder including Pinjol and PayLater.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Bill name (e.g., PayLater, Pinjol, Listrik)."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Bill amount in Rupiah (positive integer)."
+        },
+        "categoryType": {
+          "type": "string",
+          "enum": ["PINJOL", "PAYLATER", "UTILITY", "OTHER"],
+          "description": "Bill classification."
+        },
+        "dueDay": {
+          "type": "integer",
+          "description": "Day of month when bill is due (1..31)."
+        },
+        "reminderDaysBefore": {
+          "type": "integer",
+          "description": "Days before due date to send reminder notification (0..14)."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether automated reminder notification is active."
+        },
+        "paidPeriod": {
+          "type": "string",
+          "description": "YYYY-MM string when marked paid for that month, or empty string."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note (omitted if empty)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "categoryType",
+        "dueDay",
+        "reminderDaysBefore",
+        "reminderEnabled",
+        "paidPeriod",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Per-user subcollection of income and expense transactions."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CustomCategory" },
+      "description": "Per-user subcollection of custom income and expense categories."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/BillReminder" },
+      "description": "Per-user subcollection of recurring bill reminders including Pinjol and PayLater."
+    }
+  }
+}
